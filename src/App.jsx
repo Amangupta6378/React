@@ -145,9 +145,9 @@ const App = () => {
           <h1>Context api</h1>
           <Component1 /> */}
 
-          <Navbar/>
+          {/* <Navbar/> */}
 
-
+{/* 
           <Routes>
             <Route path='/' element={<Home/>} />
             <Route path='/user/about' element={<About/>} />
@@ -158,7 +158,9 @@ const App = () => {
             <Route path='/*' element={<Page_not_found/>} />
           
 
-          </Routes>
+          </Routes> */}
+
+          <Api/>
 
 
         </div>

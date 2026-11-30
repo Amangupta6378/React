@@ -1,46 +1,49 @@
-import { useEffect, useState } from "react";
+import React,{useEffect, useState} from 'react'
 
-export default function Api() {
+const Api = () => {
+    const[userData, setUserData] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-  const [userData,setUserData]=useState([]) 
-  const [loading,setLoading]=useState(false)
-  
-  useEffect(()=>{
-    setLoading(true)
-    getUserData();
-  },[])
+    useEffect(()=>{
+        const getUserData = async ()=>{
+            const url = 'https://dummyjson.com/users';
 
-  const getUserData = async()=>{
-    const url="http://localhost:3000/users";
-    let response = await fetch(url);
-    response = await response.json();
-    console.log(response);
-    setUserData(response)
-    setLoading(false)
-    
-  }
+            let response = await fetch(url);
+            response = await response.json()
+            console.log(response.users)
+            setUserData(response.users)
+            setLoading(false)
+        }
+
+        getUserData()
+    },[])
   return (
     <div>
-      <h1>Integrate JSON Server API and Loader</h1>
-      <ul className="user-list user-list-head">
-          <li>Name</li>
-          <li>Age</li>
-          <li>Email</li>
+        <h1>API JSON DATA</h1>
 
-         </ul>
-      {
-        !loading?
-        userData.map((user)=>(
-         <ul key={user.name} className="user-list">
-          <li>{user.name}</li>
-          <li>{user.age}</li>
-          <li>{user.email}</li>
+        <ul className='user-list-head'>
+            <li>FirstName</li>
+            <li>LastName</li>
+            <li>Age</li>
+            <li>Email</li>
+        </ul>
 
-         </ul>
-        ))
-        :<h1>Data Loading...</h1>
-      }
-   
+        {
+            !loading ?
+            userData.map((user)=>(
+                <ul key={user.id} className='user-list'>
+                    <li>{user.firstName}</li>
+                    <li>{user.lastName}</li>
+                    <li>{user.age}</li>
+                    <li>{user.email}</li>
+
+                </ul>
+            ))
+            :
+            <h1>Data Loading...</h1>
+        }
     </div>
   )
 }
+
+export default Api

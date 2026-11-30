@@ -21,3 +21,23 @@
   font-weight: 800;
   color: White;
 }
+
+
+.user-list-head{
+  display: flex;
+  justify-content: space-between;
+  font-size: 40px;
+  text-decoration: none;
+  list-style: none;
+  border: 1px solid black;
+}
+
+.user-list{
+   display: flex;
+  justify-content: space-between;
+  /* font-size: 40px; */
+  text-decoration: none;
+  border: 1px solid black;
+  list-style: none;
+  
+}
