@@ -1,49 +1,71 @@
-import React,{useEffect, useState} from 'react'
+import { useState,useEffect } from 'react'
+import { useNavigate } from 'react-router-dom';
+// import './App.css'
+export default function App() {
 
-const Api = () => {
-    const[userData, setUserData] = useState([]);
-    const [loading, setLoading] = useState(true);
+  const [userData,setUserData]=useState([])
+  const [loading,setLoading]=useState(true)
 
-    useEffect(()=>{
-        const getUserData = async ()=>{
-            const url = 'https://dummyjson.com/users';
+  const navigate = useNavigate()
+ 
 
-            let response = await fetch(url);
-            response = await response.json()
-            console.log(response.users)
-            setUserData(response.users)
-            setLoading(false)
-        }
+  const url="http://localhost:3000/users";
+      const getUserData = async()=>{    
+    let response = await fetch(url);
+    response = await response.json();
+    console.log(response);
+    setUserData(response)
+    setLoading(false)
+    
+  }
+  useEffect(()=>{
+    getUserData();
+  },[])
 
-        getUserData()
-    },[])
+
+  const deleteUser= async(id)=>{
+    console.log(id)
+    let response = await fetch(url +"/"+id,{
+      method : 'delete'
+    })
+
+    response = await response.json();
+    if(response){
+      alert("Data Deleted Successfully");
+      getUserData()
+    }
+  }
+
+  const editUser = (id)=>{
+    navigate("/edit/" + id)
+  }
   return (
     <div>
-        <h1>API JSON DATA</h1>
+      <h1>Integrate JSON Server API and Loader</h1>
+      <ul className="user-list user-list-head">
+          <li>Id</li>
+          <li>Name</li>
+          <li>Age</li>
+          <li>Action</li>
 
-        <ul className='user-list-head'>
-            <li>FirstName</li>
-            <li>LastName</li>
-            <li>Age</li>
-            <li>Email</li>
-        </ul>
+         </ul>
+      {
+        !loading?
+        userData.map((user)=>(
+         <ul key={user.name} className="user-list">
+          <li>{user.id}</li>
+          <li>{user.name}</li>
+          <li>{user.age}</li>
+          <div>
+            <button onClick={()=>deleteUser(user.id)}>Delete</button>
+            <button onClick={()=>editUser(user.id)}>Update</button>
+          </div>
 
-        {
-            !loading ?
-            userData.map((user)=>(
-                <ul key={user.id} className='user-list'>
-                    <li>{user.firstName}</li>
-                    <li>{user.lastName}</li>
-                    <li>{user.age}</li>
-                    <li>{user.email}</li>
-
-                </ul>
-            ))
-            :
-            <h1>Data Loading...</h1>
-        }
+         </ul>
+        ))
+        :<h1>Data Loading...</h1>
+      }
+   
     </div>
   )
 }
-
-export default Api

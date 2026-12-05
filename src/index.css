@@ -35,9 +35,19 @@
 .user-list{
    display: flex;
   justify-content: space-between;
-  /* font-size: 40px; */
   text-decoration: none;
-  border: 1px solid black;
   list-style: none;
+  border: 1px solid black;
+  margin: 0;
+  padding: 10px;
   
+}
+
+.addUser{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 50px;
+  background-color: gray;
 }
