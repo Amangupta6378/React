@@ -1,6 +1,6 @@
 // import React, { useState } from 'react';
 
-import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import {  NavLink, Route, Routes } from 'react-router-dom';
 
 
 import AddUser2 from './API/AddUser2';

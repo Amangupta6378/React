@@ -38,6 +38,7 @@ export default function App() {
 
   const editUser = (id)=>{
     navigate("/edit/" + id)
+    // console.log(id)
   }
   return (
     <div>
@@ -58,7 +59,7 @@ export default function App() {
           <li>{user.age}</li>
           <div>
             <button onClick={()=>deleteUser(user.id)}>Delete</button>
-            <button onClick={()=>editUser(user.id)}>Update</button>
+            <button onClick={()=>editUser(user.id)}>Edit User</button>
           </div>
 
          </ul>
