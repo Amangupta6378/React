@@ -8,12 +8,16 @@ import Api from './API/Api';
 import EditUser from './API/EditUser';
 import Header from './redux-component/Header';
 import Product from './redux-component/Product';
+import { useDispatch } from 'react-redux';
+import {clearItem } from './redux-toolkit/slice'
 
 
 
 
 
 const App = () => {
+
+  const dispatch = useDispatch()
 
   return (
 
@@ -51,6 +55,7 @@ const App = () => {
 
       <Header/>
       <h1>Redux Toolkit</h1>
+      <button className='cart-btn' onClick={()=>dispatch(clearItem())}>Clear Cart</button>
       <Product/>
 
 

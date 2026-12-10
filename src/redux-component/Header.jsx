@@ -4,13 +4,13 @@ import AddToCart from './AddToCart';
 const Header = () => {
     return (
         <div>
-            <header class="header">
+            <header className="header">
 
-                <div class="logo">
+                <div className="logo">
                     Shop<span>Ease.</span>
                 </div>
 
-                <nav class="navbar">
+                <nav className="navbar">
                     <a href="#">Home</a>
                     <a href="#">Shop</a>
                     <a href="#">Categories</a>
